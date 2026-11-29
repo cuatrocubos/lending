@@ -1,0 +1,717 @@
+{
+ "app": "lending",
+ "charts": [
+  {
+   "chart_name": "New Loans",
+   "label": "New Loans"
+  },
+  {
+   "chart_name": "Loan Disbursements",
+   "label": "Loan Disbursements"
+  },
+  {
+   "chart_name": "Loan Interest Accrual",
+   "label": "Loan Interest Accrual"
+  },
+  {
+   "chart_name": "Top 10 Pledged Loan Securities",
+   "label": "Top 10 Pledged Loan Securities"
+  }
+ ],
+ "content": "[{\"id\": \"f51b51bd5e\", \"type\": \"chart\", \"data\": {\"chart_name\": \"New Loans\", \"col\": 6}}, {\"id\": \"072f766889\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Loan Disbursements\", \"col\": 6}}, {\"id\": \"97aa18a3b3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Loan Interest Accrual\", \"col\": 6}}, {\"id\": \"38c8f77817\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Top 10 Pledged Loan Securities\", \"col\": 6}}, {\"id\": \"53469e1bef\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Loans\", \"col\": 3}}, {\"id\": \"c6e2e82fbd\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Disbursed\", \"col\": 3}}, {\"id\": \"01586ff230\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Repayment\", \"col\": 3}}, {\"id\": \"00a492158b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Write Off\", \"col\": 3}}, {\"id\": \"f5d2849215\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Loan Applications\", \"col\": 3}}, {\"id\": \"3c326c0a90\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Sanctioned Amount\", \"col\": 3}}, {\"id\": \"b8cd020c65\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Securities\", \"col\": 3}}, {\"id\": \"bd3ad7a964\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Shortfall Amount\", \"col\": 3}}, {\"id\": \"f98e7b6e5f\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"d617e9898d\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Loan Application\", \"col\": 3}}, {\"id\": \"8480477643\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Loan\", \"col\": 3}}, {\"id\": \"f84a157352\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Loan Disbursement\", \"col\": 3}}, {\"id\": \"157224af9e\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Loan Repayment\", \"col\": 3}}, {\"id\": \"bf4eead3d3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Collection Case\", \"col\": 3}}, {\"id\": \"df7d49bda6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dashboard\", \"col\": 3}}, {\"id\": \"fbfde065d7\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"d398d8e62a\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports &amp; Masters</b></span>\", \"col\": 12}}, {\"id\": \"5f4ef4bf1e\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Origination\", \"col\": 4}}, {\"id\": \"67b5e6a6f6\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan\", \"col\": 4}}, {\"id\": \"bf43100dde\", \"type\": \"card\", \"data\": {\"card_name\": \"Disbursement and Repayment\", \"col\": 4}}, {\"id\": \"a7c82ad56f\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Adjustments\", \"col\": 4}}, {\"id\": \"717d726b58\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Classification\", \"col\": 4}}, {\"id\": \"96e977a571\", \"type\": \"card\", \"data\": {\"card_name\": \"Collections\", \"col\": 4}}, {\"id\": \"a78c461da5\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Security\", \"col\": 4}}, {\"id\": \"ca96a148c4\", \"type\": \"card\", \"data\": {\"card_name\": \"Security Management\", \"col\": 4}}, {\"id\": \"106c3d3cdc\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Transfers\", \"col\": 4}}, {\"id\": \"49a14c4991\", \"type\": \"card\", \"data\": {\"card_name\": \"Co-Lending\", \"col\": 4}}, {\"id\": \"7f580802be\", \"type\": \"card\", \"data\": {\"card_name\": \"Loan Processes\", \"col\": 4}}, {\"id\": \"2770d5ac31\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-11-28 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "loan",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Loans",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Origination",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Applicant",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Application",
+   "link_count": 0,
+   "link_to": "Loan Application",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sanctioned Loan Amount",
+   "link_count": 0,
+   "link_to": "Sanctioned Loan Amount",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Document Type",
+   "link_count": 0,
+   "link_to": "Loan Document Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan",
+   "link_count": 0,
+   "link_to": "Loan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Restructure",
+   "link_count": 0,
+   "link_to": "Loan Restructure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Disbursement and Repayment",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Disbursement",
+   "link_count": 0,
+   "link_to": "Loan Disbursement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Repayment Schedule",
+   "link_count": 0,
+   "link_to": "Loan Repayment Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Interest Accrual",
+   "link_count": 0,
+   "link_to": "Loan Interest Accrual",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Demand",
+   "link_count": 0,
+   "link_to": "Loan Demand",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Repayment",
+   "link_count": 0,
+   "link_to": "Loan Repayment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Adjustments",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Adjustment",
+   "link_count": 0,
+   "link_to": "Loan Adjustment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Write Off",
+   "link_count": 0,
+   "link_to": "Loan Write Off",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Refund",
+   "link_count": 0,
+   "link_to": "Loan Refund",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Balance Adjustment",
+   "link_count": 0,
+   "link_to": "Loan Balance Adjustment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Classification",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Classification",
+   "link_count": 0,
+   "link_to": "Loan Classification",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "NPA Logs",
+   "link_count": 0,
+   "link_to": "Loan NPA Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Days Past Due Logs",
+   "link_count": 0,
+   "link_to": "Days Past Due Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Collections",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Collection Case",
+   "link_count": 0,
+   "link_to": "Collection Case",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Collection Case Log",
+   "link_count": 0,
+   "link_to": "Collection Case Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dunning Rule",
+   "link_count": 0,
+   "link_to": "Dunning Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Process Collection Dunning",
+   "link_count": 0,
+   "link_to": "Process Collection Dunning",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Type",
+   "link_count": 0,
+   "link_to": "Loan Security Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security",
+   "link_count": 0,
+   "link_to": "Loan Security",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Price",
+   "link_count": 0,
+   "link_to": "Loan Security Price",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Assignment",
+   "link_count": 0,
+   "link_to": "Loan Security Assignment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Release",
+   "link_count": 0,
+   "link_to": "Loan Security Release",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Deposit",
+   "link_count": 0,
+   "link_to": "Loan Security Deposit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Security Management",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Shortfall",
+   "link_count": 0,
+   "link_to": "Loan Security Shortfall",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Process Loan Security Shortfall",
+   "link_count": 0,
+   "link_to": "Process Loan Security Shortfall",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sanctioned Loan Amount",
+   "link_count": 0,
+   "link_to": "Sanctioned Loan Amount",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Transfers",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Transfer",
+   "link_count": 0,
+   "link_to": "Loan Transfer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Branch",
+   "link_count": 0,
+   "link_to": "Branch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Co-Lending",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Co Lending Partner",
+   "link_count": 0,
+   "link_to": "Loan Partner",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Processes",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Process Loan Interest Accrual",
+   "link_count": 0,
+   "link_to": "Process Loan Interest Accrual",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Process Loan Demand",
+   "link_count": 0,
+   "link_to": "Process Loan Demand",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Process Loan Classification",
+   "link_count": 0,
+   "link_to": "Process Loan Classification",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Loan Outstanding Report",
+   "link_count": 0,
+   "link_to": "Loan Outstanding Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Repayment and Closure",
+   "link_count": 0,
+   "link_to": "Loan Repayment and Closure",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Past Cashflow Report",
+   "link_count": 0,
+   "link_to": "Past Cashflow Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Future Cashflow Report",
+   "link_count": 0,
+   "link_to": "Future Cashflow Report",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Status",
+   "link_count": 0,
+   "link_to": "Loan Security Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Loan Security Exposure",
+   "link_count": 0,
+   "link_to": "Loan Security Exposure",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Applicant-Wise Loan Security Exposure",
+   "link_count": 0,
+   "link_to": "Applicant-Wise Loan Security Exposure",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-28 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Loan Management",
+ "name": "Loans",
+ "number_cards": [
+  {
+   "label": "Active Loans",
+   "number_card_name": "Active Loans"
+  },
+  {
+   "label": "Total Disbursed",
+   "number_card_name": "Total Disbursed"
+  },
+  {
+   "label": "Total Repayment",
+   "number_card_name": "Total Repayment"
+  },
+  {
+   "label": "Total Write Off",
+   "number_card_name": "Total Write Off"
+  },
+  {
+   "label": "Open Loan Applications",
+   "number_card_name": "Open Loan Applications"
+  },
+  {
+   "label": "Total Sanctioned Amount",
+   "number_card_name": "Total Sanctioned Amount"
+  },
+  {
+   "label": "Active Securities",
+   "number_card_name": "Active Securities"
+  },
+  {
+   "label": "Total Shortfall Amount",
+   "number_card_name": "Total Shortfall Amount"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Loan Manager"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "label": "Loan Application",
+   "link_to": "Loan Application",
+   "type": "DocType",
+   "color": "Green",
+   "format": "{} Open",
+   "stats_filter": "{ \"status\": \"Open\" }"
+  },
+  {
+   "label": "Loan",
+   "link_to": "Loan",
+   "type": "DocType"
+  },
+  {
+   "label": "Loan Disbursement",
+   "link_to": "Loan Disbursement",
+   "type": "DocType"
+  },
+  {
+   "label": "Loan Repayment",
+   "link_to": "Loan Repayment",
+   "type": "DocType"
+  },
+  {
+   "label": "Collection Case",
+   "link_to": "Collection Case",
+   "type": "DocType",
+   "color": "Red",
+   "format": "{} Open",
+   "stats_filter": "{ \"status\": \"Open\" }"
+  },
+  {
+   "label": "Dashboard",
+   "link_to": "Loan Dashboard",
+   "type": "Dashboard"
+  }
+ ],
+ "standard": 1,
+ "title": "Loans",
+ "type": "Workspace"
+}

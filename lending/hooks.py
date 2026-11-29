@@ -6,13 +6,14 @@ app_email = "contact@frappe.io"
 app_license = "GNU General Public License (v3)"
 required_apps = ["erpnext"]
 app_logo_url = "/assets/lending/images/frappe-lending-logo.svg"
+app_home = "/desk/loans"
 
 add_to_apps_screen = [
 	{
 		"name": "lending",
 		"logo": "/assets/lending/images/frappe-lending-logo.svg",
 		"title": "Lending",
-		"route": "/app/lending",
+		"route": app_home,
 		"has_permission": "lending.utils.check_app_permission",
 	}
 ]

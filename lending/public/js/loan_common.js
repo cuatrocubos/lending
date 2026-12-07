@@ -29,7 +29,7 @@ lending.common = {
 			},
 
 			applicant: function(frm) {
-				if (!["Loan"].includes(frm.doc.doctype)) {
+				if (!["Loan", "Loan Application"].includes(frm.doc.doctype)) {
 					return;
 				}
 
@@ -37,7 +37,7 @@ lending.common = {
 					frappe.model.with_doc(frm.doc.applicant_type, frm.doc.applicant, function() {
 						var applicant = frappe.model.get_doc(frm.doc.applicant_type, frm.doc.applicant);
 						frm.set_value("applicant_name",
-							applicant.employee_name || applicant.member_name);
+							applicant.employee_name || applicant.customer_name || applicant.member_name);
 					});
 				}
 				else {

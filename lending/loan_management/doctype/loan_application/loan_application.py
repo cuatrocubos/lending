@@ -9,7 +9,6 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
-from frappe.query_builder import Criterion
 from frappe.utils import cint, flt, rounded
 
 from lending.loan_management.doctype.loan.loan import (
@@ -45,11 +44,11 @@ class LoanApplication(Document):
 		address_line_1: DF.Data | None
 		address_line_2: DF.Data | None
 		amended_from: DF.Link | None
-		applicant: DF.DynamicLink | None
+		applicant: DF.DynamicLink
 		applicant_email_address: DF.Data | None
 		applicant_name: DF.Data | None
 		applicant_phone_number: DF.Phone | None
-		applicant_type: DF.Literal["Employee", "Customer"]
+		applicant_type: DF.Literal["Customer", "Employee"]
 		city: DF.Data | None
 		co_applicants: DF.Table[LoanCoApplicants]
 		company: DF.Link
@@ -92,56 +91,10 @@ class LoanApplication(Document):
 	def before_update_after_submit(self):
 		self.validate_status_change()
 
-	def before_save(self):
-		if self.applicant_type == "Customer":
-			if not self.applicant:
-				if not (self.applicant_name or "").strip():
-					frappe.throw(_("First Name is required to create a new Customer."))
-
-				customer = frappe.new_doc("Customer")
-				customer.customer_name = self.applicant_name
-				customer.type = "Company"
-				customer.mobile_number = self.applicant_phone_number
-				customer.email_address = self.applicant_email_address
-				# need to save customer first to link back from contact and address
-				customer.save()
-
-				# copying over contact details into the contact doctype
-				contact = frappe.new_doc("Contact")
-				contact.first_name = self.applicant_name
-				contact.append("email_ids", {"email_id": self.applicant_email_address, "is_primary": True})
-				contact.append(
-					"phone_nos", {"phone": self.applicant_phone_number, "is_primary_mobile_no": True}
-				)
-
-				# link back to customer
-				contact.append("links", {"link_doctype": "Customer", "link_name": customer.name})
-				contact.save()
-
-				address = frappe.new_doc("Address")
-				address.address_type = "Billing"
-
-				# two different naming conventions = chaos
-				if any(
-					[self.address_line_1, self.address_line_2, self.city, self.state, self.zip_code]
-				):  # address should be optional
-					address.address_line1 = self.address_line_1
-					address.address_line2 = self.address_line_2
-					address.city = self.city
-					address.state = self.state
-					address.country = self.country
-					address.pincode = self.zip_code
-					address.append("links", {"link_doctype": "Customer", "link_name": customer.name})
-
-					address.save()
-
-					customer.customer_primary_address = address.name
-
-				customer.customer_primary_contact = contact.name
-
-				customer.save()
-
-				self.applicant = customer.name
+	@frappe.whitelist()
+	def calculate_repayment_details(self):
+		"""Live recalculation for the form; the same figures are set again on save."""
+		self.get_repayment_details()
 
 	def validate_status_change(self):
 		# status is editable after submit, but not once a loan exists
@@ -438,28 +391,3 @@ def get_proposed_pledge(securities: str | list):
 	proposed_pledges["maximum_loan_amount"] = maximum_loan_amount
 
 	return proposed_pledges
-
-
-@frappe.whitelist()
-def check_duplicate_customers(
-	applicant_phone_number: str | None = None, applicant_email_address: str | None = None
-):
-	frappe.has_permission("Customer", "read", throw=True)
-
-	# check if there are customer entries with the same email and/or phone
-	customer_doc = frappe.qb.DocType("Customer")
-
-	# matching any one condition will suffice
-	conditions = []
-
-	if applicant_phone_number:
-		conditions.append((applicant_phone_number == customer_doc.mobile_no))
-
-	if applicant_email_address:
-		conditions.append(applicant_email_address == customer_doc.email_id)
-
-	if conditions:
-		query = frappe.qb.from_(customer_doc).where(Criterion.any(conditions)).select(customer_doc.name)
-		duplicates = [i[0] for i in query.run(as_list=True)]
-		return duplicates
-	return []

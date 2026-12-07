@@ -220,16 +220,7 @@ class Loan(LoanController):
 	def set_default_charge_account(self):
 		for charge in self.get("loan_charges"):
 			if not charge.account:
-				account = frappe.db.get_value(
-					"Loan Charges", {"parent": self.loan_product, "charge_type": charge.charge}, "income_account"
-				)
-
-				if not account:
-					account = frappe.db.get_value(
-						"Item Default", {"parent": charge.charge, "company": self.company}, "income_account"
-					)
-
-				charge.account = account
+				charge.account = get_default_charge_account(self.loan_product, charge.charge, self.company)
 
 	def set_available_limit_amount(self):
 		self.available_limit_amount = self.maximum_limit_amount
@@ -2219,6 +2210,28 @@ def make_journal_entry(
 	jv.submit()
 
 	return jv.name
+
+
+@frappe.whitelist()
+def get_default_charge_account(loan_product: str | None, charge: str | None, company: str | None):
+	"""Income account for a loan charge: the Loan Product's charge setup, else the Item's default."""
+	if not charge:
+		return None
+
+	frappe.has_permission("Loan", "read", throw=True)
+
+	account = None
+	if loan_product:
+		account = frappe.db.get_value(
+			"Loan Charges", {"parent": loan_product, "charge_type": charge}, "income_account"
+		)
+
+	if not account and company:
+		account = frappe.db.get_value(
+			"Item Default", {"parent": charge, "company": company}, "income_account"
+		)
+
+	return account
 
 
 @frappe.whitelist()

@@ -17,6 +17,7 @@ frappe.ui.form.on('Loan', {
 	onload: function (frm) {
 		if (frm.doc.__islocal) {
 			frm.trigger("loan_application")
+			frm.trigger("set_default_cost_center");
 		}
 
 		// Ignore Loan Security Assignment on cancel of loan
@@ -167,12 +168,78 @@ frappe.ui.form.on('Loan', {
 		} else {
 			frm.set_df_property("repayment_start_date", "label", "Repayment Start Date");
 		}
+		frm.trigger("set_cyclic_date");
+		frm.trigger("set_line_of_credit_amounts");
 	},
 
 	loan_product: function(frm) {
 		frm.toggle_reqd("repayment_method", frm.doc.is_term_loan && (frm.doc.repayment_schedule_type != "Line of Credit"));
 		frm.toggle_display("repayment_method", frm.doc.is_term_loan);
 		frm.toggle_display("repayment_periods", frm.doc.is_term_loan);
+		frm.trigger("set_cyclic_date");
+	},
+
+	company: function(frm) {
+		frm.set_value("cost_center", null);
+		frm.trigger("set_default_cost_center");
+	},
+
+	// same defaults the server applies on save (Loan.validate), shown as soon as the inputs change
+	set_default_cost_center: function(frm) {
+		if (!frm.doc.company || frm.doc.cost_center) {
+			return;
+		}
+		frappe.db.get_value("Company", frm.doc.company, "cost_center").then((r) => {
+			if (r.message && r.message.cost_center && !frm.doc.cost_center) {
+				frm.set_value("cost_center", r.message.cost_center);
+			}
+		});
+	},
+
+	posting_date: function(frm) {
+		frm.trigger("set_cyclic_date");
+	},
+
+	repayment_frequency: function(frm) {
+		frm.trigger("set_cyclic_date");
+	},
+
+	moratorium_tenure: function(frm) {
+		frm.trigger("set_cyclic_date");
+	},
+
+	set_cyclic_date: function(frm) {
+		if (frm.doc.docstatus != 0 || frm.doc.repayment_start_date
+			|| frm.doc.repayment_schedule_type != "Monthly as per cycle date"
+			|| frm.doc.repayment_frequency != "Monthly"
+			|| !(frm.doc.loan_product && frm.doc.posting_date)) {
+			return;
+		}
+		frappe.call({
+			method: "lending.loan_management.doctype.loan.loan.get_cyclic_date",
+			args: { loan_product: frm.doc.loan_product, posting_date: frm.doc.posting_date },
+			callback: function(r) {
+				if (r.message && !frm.doc.repayment_start_date) {
+					let date = r.message;
+					if (cint(frm.doc.moratorium_tenure)) {
+						date = frappe.datetime.add_months(date, cint(frm.doc.moratorium_tenure));
+					}
+					frm.set_value("repayment_start_date", date);
+				}
+			}
+		});
+	},
+
+	maximum_limit_amount: function(frm) {
+		frm.trigger("set_line_of_credit_amounts");
+	},
+
+	set_line_of_credit_amounts: function(frm) {
+		if (frm.doc.docstatus != 0 || frm.doc.repayment_schedule_type != "Line of Credit") {
+			return;
+		}
+		frm.set_value("loan_amount", frm.doc.maximum_limit_amount);
+		frm.set_value("available_limit_amount", frm.doc.maximum_limit_amount);
 	},
 
 
@@ -336,5 +403,27 @@ frappe.ui.form.on('Loan', {
 	toggle_fields: function (frm) {
 		frm.toggle_enable("monthly_repayment_amount", frm.doc.repayment_method == "Repay Fixed Amount per Period")
 		frm.toggle_enable("repayment_periods", frm.doc.repayment_method == "Repay Over Number of Periods")
+	}
+});
+
+frappe.ui.form.on("Loan Disbursement Charge", {
+	charge: function(frm, cdt, cdn) {
+		// this child table is shared with Loan Disbursement; only default accounts on Loan
+		if (frm.doctype != "Loan") {
+			return;
+		}
+		let row = locals[cdt][cdn];
+		if (!row.charge) {
+			return;
+		}
+		frappe.call({
+			method: "lending.loan_management.doctype.loan.loan.get_default_charge_account",
+			args: { loan_product: frm.doc.loan_product, charge: row.charge, company: frm.doc.company },
+			callback: function(r) {
+				if (r.message) {
+					frappe.model.set_value(cdt, cdn, "account", r.message);
+				}
+			}
+		});
 	}
 });
